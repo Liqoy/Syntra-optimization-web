@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Success | Syntra Optimizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { black: '#0A0A0A', dark: '#1A1A1A', accent: '#3B82F6' },
+                        success: { violet: '#8B5CF6', violetLight: '#A78BFA' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .success-page body { background: #050505; }
+        .success-card {
+            background: rgba(15, 15, 18, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,255,255,0.03);
+        }
+        .success-card-verified {
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px -10px rgba(139, 92, 246, 0.15);
+        }
+        .btn-violet {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            color: white;
+            font-weight: 700;
+            padding: 0.875rem 1.75rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px -2px rgba(139, 92, 246, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-violet:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 28px -4px rgba(139, 92, 246, 0.45);
+        }
+        .step-badge {
+            background: rgba(139, 92, 246, 0.15);
+            color: #A78BFA;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .loader-dots::after {
+            content: '';
+            animation: dots 1.2s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        .spin-slow {
+            animation: spin 1.2s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="success-page font-sans bg-[#050505] text-gray-200 min-h-screen flex items-center justify-center p-6">
+    <div class="mesh-grid"></div>
+    <div class="hero-glow opacity-30"></div>
+
+    <div class="relative w-full max-w-xl">
+        <!-- Access denied: no session_id -->
+        <div id="state-denied" class="success-card p-10 hidden">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-5">
+                    <i data-lucide="help-circle" class="w-8 h-8 text-amber-400"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white mb-2">No verification code</h1>
+                <p class="text-gray-500 text-sm">This page didn't receive a payment confirmation from Stripe.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-amber-500/20 mb-6">
+                <p class="text-gray-400 text-sm leading-relaxed">If this is an error and you just paid: your purchase is valid. Please <strong class="text-white">join our Discord server</strong> and open a <strong class="text-white">customer ticket</strong>, or <strong class="text-white">contact us</strong> with your receipt—we'll activate Premium for you.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <a href="#" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Join Discord
+                </a>
+                <a href="#" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl border border-white/10 text-gray-300 hover:bg-white/5 font-semibold text-sm transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Contact us
+                </a>
+                <a href="index.html" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 text-gray-500 hover:text-white text-sm font-medium transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Verifying payment… -->
+        <div id="state-verifying" class="success-card p-12 text-center hidden">
+            <div class="w-16 h-16 rounded-full border-2 border-success-violet/30 border-t-success-violet flex items-center justify-center mx-auto mb-6 spin-slow">
+                <i data-lucide="loader-2" class="w-8 h-8 text-success-violet"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-2">Verifying payment<span class="loader-dots"></span></h2>
+            <p class="text-gray-500 text-sm">Please wait.</p>
+        </div>
+
+        <!-- Payment not verified -->
+        <div id="state-failed" class="success-card p-10 hidden">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-full bg-amber-500/10 flex items-center justify-center mx-auto mb-5">
+                    <i data-lucide="alert-circle" class="w-8 h-8 text-amber-400"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-white mb-2">Payment not verified</h1>
+                <p class="text-gray-500 text-sm">We couldn't confirm your payment.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/[0.04] border border-amber-500/20 mb-6">
+                <p class="text-gray-400 text-sm leading-relaxed">If you were charged, this may be an error. Please <strong class="text-white">join our Discord server</strong> and open a <strong class="text-white">customer ticket</strong>, or <strong class="text-white">contact us</strong> with your receipt—we'll sort it out.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <a href="#" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Join Discord
+                </a>
+                <a href="#" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 rounded-xl border border-white/10 text-gray-300 hover:bg-white/5 font-semibold text-sm transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Contact us
+                </a>
+                <a href="index.html" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-3 text-gray-500 hover:text-white text-sm font-medium transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Verified: success content -->
+        <div id="state-verified" class="success-card success-card-verified p-10 md:p-14 text-center hidden">
+            <div class="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center mx-auto mb-8">
+                <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-400"></i>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2 tracking-tight">Payment verified</h1>
+            <p class="text-gray-400 text-base mb-10">Thank you for upgrading to <span class="text-success-violetLight font-bold">Syntra Premium</span>.</p>
+
+            <div class="space-y-6 text-left mb-10">
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white/[0.04] border border-white/5">
+                    <div class="step-badge mt-1">Step 1</div>
+                    <div>
+                        <h3 class="text-white font-bold mb-1">Download the app</h3>
+                        <p class="text-gray-500 text-sm">Get the latest version of Syntra Optimizer.</p>
+                        <a href="download.html" class="btn-violet inline-flex items-center gap-2 mt-3 text-sm">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download for Windows
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-white/[0.04] border border-white/5">
+                    <div class="step-badge mt-1">Step 2</div>
+                    <div>
+                        <h3 class="text-white font-bold mb-1">Log in & activate</h3>
+                        <p class="text-gray-500 text-sm">Open the app and sign in with the email you used for payment. Premium unlocks automatically.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/5">
+                <p class="text-xs text-gray-500 mb-4">Need help? <a href="#" class="text-success-violetLight hover:underline">Contact support</a></p>
+                <a href="index.html" class="text-sm font-semibold text-gray-400 hover:text-white transition-colors inline-flex items-center gap-2">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var VERIFY_URL = 'https://uplqqkneatatxpvyqcby.functions.supabase.co/verify-checkout-session';
+            var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwbHFxa25lYXRhdHhwdnlxY2J5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIwNTQ4MjksImV4cCI6MjA4NzYzMDgyOX0.OGaRI9NwI5Gii6f_i8qg-p3M3BcKvDeRLBP_1tDr13k';
+
+            function show(id) {
+                ['state-denied', 'state-verifying', 'state-failed', 'state-verified'].forEach(function(s) {
+                    var el = document.getElementById(s);
+                    if (el) el.classList.toggle('hidden', s !== id);
+                });
+            }
+
+            function getSessionId() {
+                var params = new URLSearchParams(window.location.search);
+                return params.get('session_id') || '';
+            }
+
+            var sessionId = getSessionId().trim();
+
+            if (!sessionId) {
+                show('state-denied');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            show('state-verifying');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            fetch(VERIFY_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + ANON_KEY
+                },
+                body: JSON.stringify({ session_id: sessionId })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data && data.ok === true) {
+                    show('state-verified');
+                } else {
+                    show('state-failed');
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            })
+            .catch(function() {
+                show('state-failed');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            });
+        })();
+    </script>
+</body>
+</html>

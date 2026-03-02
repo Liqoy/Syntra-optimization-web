@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download | Syntra Optimizer</title>
+    <meta name="description" content="Download Syntra Optimizer for Windows. One installer. Free or Premium.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter']},colors:{brand:{black:'#0A0A0A',dark:'#1A1A1A',accent:'#3B82F6'}}}}}</script>
+    <style>
+        .download-page body{background:#050505}
+        .download-card{background:rgba(13,13,13,0.95);border:1px solid rgba(255,255,255,0.08);border-radius:20px;transition:border-color .3s,box-shadow .3s}
+        .download-card:hover{border-color:rgba(59,130,246,0.3);box-shadow:0 0 40px -10px rgba(59,130,246,0.15)}
+        .download-step-num{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--brand-accent)}
+    </style>
+</head>
+<body class="download-page font-sans bg-[#050505] text-gray-200 min-h-screen overflow-x-hidden">
+    <div class="mesh-grid"></div>
+    <div class="hero-glow opacity-50"></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 flex justify-center p-6">
+        <div class="glass-card px-6 py-3 rounded-full flex items-center justify-between w-full max-w-4xl">
+            <a href="index.html" class="font-bold tracking-tighter text-xl md:text-2xl uppercase text-white">Syntra Optimizer<span class="text-brand-accent">.</span></a>
+            <a href="index.html" class="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Home</a>
+        </div>
+    </nav>
+
+    <main class="relative pt-32 pb-24 px-4 sm:px-6">
+        <div class="max-w-2xl mx-auto">
+            <header class="text-center mb-14">
+                <div class="inline-flex items-center gap-2 bg-brand-dark px-3 py-1.5 rounded-full border border-white/5 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                    <span class="text-xs font-mono uppercase tracking-widest text-gray-400">Windows 10/11 • v1.4.2</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4 text-white leading-tight">Download Syntra Optimizer</h1>
+                <p class="text-gray-500 text-sm">One installer. Free = some features locked. Premium = unlock all.</p>
+            </header>
+
+            <div class="download-card p-10 md:p-14 rounded-2xl text-center mb-16">
+                <div class="w-16 h-16 rounded-2xl bg-brand-accent/10 flex items-center justify-center mx-auto mb-8">
+                    <i data-lucide="download-cloud" class="w-8 h-8 text-brand-accent"></i>
+                </div>
+                <h2 class="text-xl font-bold text-white mb-3">Ready to go</h2>
+                <p class="text-gray-500 text-sm mb-10">~42 MB. No admin. Run the installer and launch the app.</p>
+                <a href="#" id="dl-free" class="btn-glow inline-flex items-center justify-center gap-2 w-full px-8 py-5 bg-brand-accent text-white font-bold rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/25">
+                    <i data-lucide="download" class="w-5 h-5"></i> Download for Windows
+                </a>
+                <div class="mt-8 pt-8 border-t border-white/5 flex flex-wrap justify-center items-center gap-6 text-xs text-gray-500">
+                    <span class="flex items-center gap-2"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Free: some features locked</span>
+                    <span class="flex items-center gap-2"><i data-lucide="zap" class="w-3.5 h-3.5 text-brand-accent"></i> Premium: €19.99</span>
+                </div>
+                <a href="index.html#download" class="mt-4 inline-block text-sm font-semibold text-brand-accent hover:text-blue-400 transition-colors">Unlock Premium →</a>
+            </div>
+
+            <section class="mb-16">
+                <h2 class="text-xl font-bold text-white text-center mb-8">How to install</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="pl-0 md:pl-4 border-l-0 md:border-l-2 border-brand-accent/30 md:pl-6">
+                        <span class="download-step-num block mb-2">Step 1</span>
+                        <h3 class="text-base font-semibold text-white mb-1">Download & run</h3>
+                        <p class="text-gray-500 text-sm">Get the installer above. No extra dependencies.</p>
+                    </div>
+                    <div class="pl-0 md:pl-4 border-l-0 md:border-l-2 border-brand-accent/30 md:pl-6">
+                        <span class="download-step-num block mb-2">Step 2</span>
+                        <h3 class="text-base font-semibold text-white mb-1">Apply a profile</h3>
+                        <p class="text-gray-500 text-sm">Open Syntra, choose a profile, click Apply.</p>
+                    </div>
+                    <div class="pl-0 md:pl-4 border-l-0 md:border-l-2 border-brand-accent/30 md:pl-6">
+                        <span class="download-step-num block mb-2">Step 3</span>
+                        <h3 class="text-base font-semibold text-white mb-1">Launch Minecraft</h3>
+                        <p class="text-gray-500 text-sm">Start your game. Changes are system-wide.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="py-6 border-y border-white/5 flex flex-wrap justify-center gap-8 text-xs text-gray-500">
+                <span class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-green-500/80"></i> Not a cheat</span>
+                <span class="flex items-center gap-2"><i data-lucide="code" class="w-4 h-4 text-green-500/80"></i> No injection</span>
+                <span class="flex items-center gap-2"><i data-lucide="refresh-cw" class="w-4 h-4 text-green-500/80"></i> 14-day refund</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-10 px-6 border-t border-white/5 text-center">
+        <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+            <a href="terms.html" class="hover:text-white transition-colors">Terms</a>
+            <a href="privacy.html" class="hover:text-white transition-colors">Privacy</a>
+            <a href="refund.html" class="hover:text-white transition-colors">Refund</a>
+            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+        </div>
+        <p class="mt-6 text-xs text-gray-600">&copy; 2026 Syntra Optimizer. Not affiliated with Mojang AB or Microsoft.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script>
+        lucide.createIcons();
+        if (typeof Lenis !== 'undefined') {
+            var lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+            function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+        }
+        fetch('/api/config').then(function(r){return r.ok?r.json():null}).then(function(c){if(c&&c.downloadUrl&&document.getElementById('dl-free'))document.getElementById('dl-free').href=c.downloadUrl}).catch(function(){});
+    </script>
+</body>
+</html>
